@@ -1,13 +1,16 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using static qwiz.Chicken;
+﻿using static qwiz.Chicken;
 
 namespace qwiz
 {
-    public class Answer_question_block : GameObject
+    public enum AnswerState
+    {
+        Normal,
+        Correct,
+        Wrong
+    }
+
+    /// <summary>Блок с текстом, который падает вниз (вопрос или вариант ответа).</summary>
+    public abstract class Answer_question_block : GameObject
     {
         public string Text { get; }
 
@@ -22,7 +25,7 @@ namespace qwiz
 
         public override void Update(double dt) => MoveBy(0, FallSpeed * dt);
     }
-}
+
     public class QuestionBlock : Answer_question_block
     {
         public QuestionBlock(string text, GamePoint position, double width, double height)
@@ -36,7 +39,7 @@ namespace qwiz
         public Lane Lane { get; }
         public bool IsCorrect { get; }
 
-        /// <summary>Меняется после проверки ответа, по нему рендер выбирает цвет.</summary>
+        /// <summary>Меняется после проверки ответа — по нему выбирается цвет.</summary>
         public AnswerState State { get; set; } = AnswerState.Normal;
 
         public AnswerBlock(string text, Lane lane, bool isCorrect,
@@ -47,3 +50,4 @@ namespace qwiz
             IsCorrect = isCorrect;
         }
     }
+}

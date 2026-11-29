@@ -3,8 +3,7 @@
     /// <summary>Курица — персонаж игрока. Стоит в одной из трёх колонок и «владеет» яйцами.</summary>
     public class Chicken : GameObject
     {
-        private const double MoveSpeed = 2200;   // px/сек, переезд между колонками ~0.2 с
-        private const double HurtDuration = 0.6;
+        private const double MoveSpeed = 2200;   // px/сек
 
         private readonly SceneLayout _layout;
         private readonly List<Egg> _eggs = new();
@@ -13,13 +12,13 @@
         public Lane CurrentLane { get; private set; } = Lane.Center;
         public IReadOnlyList<Egg> Eggs => _eggs;
         public int EggCount => _eggs.Count;
+
         public enum Lane
         {
             Left = 0,
             Center = 1,
             Right = 2
         }
-
 
         public Chicken(SceneLayout layout)
             : base(new GamePoint(layout.LaneCenterX(Lane.Center) - SceneLayout.ChickenWidth / 2,
@@ -47,9 +46,8 @@
         public void AddEgg()
         {
             _eggs.Add(new Egg());
-       
+            LayoutEggs();
         }
-
 
         public bool RemoveEgg()
         {
@@ -57,11 +55,9 @@
                 return false;
 
             _eggs.RemoveAt(_eggs.Count - 1);
-          
+            LayoutEggs();
             return true;
         }
-
-
 
         public override void Update(double dt)
         {
@@ -72,15 +68,30 @@
             else
                 MoveTo(X + Math.Sign(distance) * step, Y);
 
-
-
             foreach (Egg egg in _eggs)
                 egg.Update(dt);
 
-            
+            LayoutEggs();   // яйца едут за курицей
         }
 
+        /// <summary>Ряд яиц по центру под курицей (если их много — немного перекрываются).</summary>
+        private void LayoutEggs()
+        {
+            int count = _eggs.Count;
+            if (count == 0)
+                return;
 
-        
+            double step = count == 1
+                ? 0
+                : Math.Min(SceneLayout.EggWidth * 0.95,
+                           (SceneLayout.EggRowMaxWidth - SceneLayout.EggWidth) / (count - 1));
+
+            double rowWidth = SceneLayout.EggWidth + step * (count - 1);
+            double left = CenterX - rowWidth / 2;
+            double top = Bottom + SceneLayout.EggGap;
+
+            for (int i = 0; i < count; i++)
+                _eggs[i].PlaceAt(left + step * i, top);
+        }
     }
 }
