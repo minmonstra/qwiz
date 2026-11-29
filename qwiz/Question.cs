@@ -8,7 +8,7 @@ namespace qwiz
 {
     internal class Question : GameObject
     {
-        Answer[] Answers;
+        Answer_question_block[] Answers;
         string Text;
     }
     public Question(Point position, int Width, int Height) : base(position, Width, Height)
