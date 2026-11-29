@@ -24,7 +24,7 @@ namespace qwiz
             InitializeComponent();
         }
 
-        rivate void MainWindow_Loaded(object sender, RoutedEventArgs e)
+        private void MainWindow_Loaded(object sender, RoutedEventArgs e)
         {
             player = playerSaver.Load(savePath);
             Closing += (s, ev) => playerSaver.Save(player, savePath);

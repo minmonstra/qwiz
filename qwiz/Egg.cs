@@ -6,13 +6,20 @@ using System.Threading.Tasks;
 
 namespace qwiz
 {
-    internal class Egg : GameObject
+    public class Egg : GameObject
     {
-        positionChicken
-    }
-    public Chicken(Point position, int Width, int Height) : base(position, Width, Height)
+        private const double PopDuration = 0.2;
+        public double Age { get; private set; }
+        public double Scale => Math.Min(1.0, Age / PopDuration);
+
+        public Egg() : base(new GamePoint(0, 0), SceneLayout.EggWidth, SceneLayout.EggHeight)
         {
-            this.positionChicken = positionChicken;
-     
         }
+
+        public void PlaceAt(double x, double y) => MoveTo(x, y);
+
+        public override void Update(double dt) => Age += dt;
+    }
+}
+
     }
