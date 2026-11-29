@@ -3,28 +3,30 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
- 
 
 namespace qwiz
 {
-    abstract class GameObject
+    public class GameEngine
     {
-        private Point position; 
-        private int Width; 
-        private int Height;
-
-    }
-     
-    public class Point
-    {
-        public int X { get; set; }
-        public int Y { get; set; }
-        public Point(int x, int y)
+        private List<GameObject> gameObjects;
+        public GameEngine()
         {
-            X = x;
-            Y = y;
+            gameObjects = new List<GameObject>();
+        }
+        public void AddGameObject(GameObject gameObject)
+        {
+            gameObjects.Add(gameObject);
+        }
+        public void RemoveGameObject(GameObject gameObject)
+        {
+            gameObjects.Remove(gameObject);
+        }
+        public void Update()
+        {
+            foreach (var gameObject in gameObjects)
+            {
+                // Логика обновления состояния объектов игры
+            }
         }
     }
-
-
-}   
+}
