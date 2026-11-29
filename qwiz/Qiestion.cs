@@ -13,5 +13,6 @@ namespace qwiz
         string answer2 { get; }
         string answer3 { get; }
         bool isright { get; }
+        int time { get; }
     }
 }
