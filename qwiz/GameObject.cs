@@ -3,33 +3,46 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
- 
+
 
 namespace qwiz
 {
-    abstract class GameObject
+    public abstract class GameObject
     {
-        private Point position; 
-        private int Width; 
-        private int Height;
+        public GamePoint Position { get; }
+        public double Width { get; }
+        public double Height { get; }
 
-    }
-    public GameObject(Point position, int Width, int Height)
-    {
-        this.position = position;
-        this.Width = Width;
-        this.Height = Height;
-        }
-    public class Point
-    {
-        public int X { get; set; }
-        public int Y { get; set; }
-        public Point(int x, int y)
+        protected GameObject(GamePoint position, double width, double height)
         {
-            X = x;
-            Y = y;
+            ArgumentNullException.ThrowIfNull(position);
+            if (width <= 0 || height <= 0)
+                throw new ArgumentException("Размеры объекта должны быть положительными.");
+
+            Position = position;
+            Width = width;
+            Height = height;
+        }
+
+        public double X => Position.X;
+        public double Y => Position.Y;
+        public double Right => X + Width;
+        public double Bottom => Y + Height;
+        public double CenterX => X + Width / 2;
+
+        /// <param name="dt">Время с прошлого кадра в секундах.</param>
+        public abstract void Update(double dt);
+
+        protected void MoveTo(double x, double y)
+        {
+            Position.X = x;
+            Position.Y = y;
+        }
+
+        protected void MoveBy(double dx, double dy)
+        {
+            Position.X += dx;
+            Position.Y += dy;
         }
     }
-
-
-}   
+}
