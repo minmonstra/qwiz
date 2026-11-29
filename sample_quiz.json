@@ -1,0 +1,12 @@
+{
+  "title": "Основы ООП",
+  "lives": 3,
+  "questions": [
+    { "type": "standard", "question": "Что такое класс?", "answer1": "Шаблон для создания объектов", "answer2": "Переменная", "answer3": "Цикл", "right_answer": 1, "time": 12 },
+    { "type": "standard", "question": "Какой принцип ООП скрывает внутреннее устройство объекта?", "answer1": "Наследование", "answer2": "Инкапсуляция", "answer3": "Полиморфизм", "right_answer": 2, "time": 12 },
+    { "type": "speed", "question": "От какого класса наследуется Chicken в этой игре?", "answer1": "GameObject", "answer2": "Egg", "answer3": "Lane", "right_answer": 1, "time": 6 },
+    { "type": "standard", "question": "Как называется возможность по-разному выполнять один и тот же метод у наследников?", "answer1": "Инкапсуляция", "answer2": "Перегрузка конструктора", "answer3": "Полиморфизм", "right_answer": 3 },
+    { "type": "speed", "question": "Ключевое слово для запрета создания экземпляров класса", "answer1": "static", "answer2": "abstract", "answer3": "sealed", "right_answer": 2, "time": 6 },
+    { "type": "standard", "question": "Интерфейс в C# может содержать поля?", "answer1": "Да, любые", "answer2": "Только static", "answer3": "Нет, только свойства и методы", "right_answer": 3, "time": 10 }
+  ]
+}

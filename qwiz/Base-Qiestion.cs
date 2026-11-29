@@ -6,29 +6,43 @@ using System.Threading.Tasks;
 
 namespace qwiz
 {
-    abstract class Base_Question:IQuestion
-    {
-        string Text { get;  }
-        IReadOnlyList<string> Answers { get; }
-        bool IsCorrect { get; }
-        int Time { get; }
-     
-    }
-    public Speed_Qiestion(string question, IReadOnlyList<string> answers, int rightAnswer,int time)
+    public abstract class BaseQuestion : IQuestion
         {
-            Text = question;
-            Answers = answers;
-            IsCorrect = rightAnswer == 1;  
-            Time = time;
+            public const int AnswersCount = 3;
 
+            private readonly string[] _answers;
+
+            public string Text { get; }
+            public IReadOnlyList<string> Answers => _answers;
+            public int CorrectIndex { get; }
+            public int Time { get; }
+
+            public abstract string Kind { get; }
+            
+            protected abstract int DefaultTime { get; }
+
+        protected BaseQuestion(string text, IReadOnlyList<string> answers, int correctIndex, int time)
+        {
+            if (string.IsNullOrWhiteSpace(text))
+                throw new ArgumentException("Текст вопроса не может быть пустым.", nameof(text));
+
+            if (answers == null || answers.Count != AnswersCount)
+                throw new ArgumentException($"Нужно ровно {AnswersCount} варианта ответа.", nameof(answers));
+
+            if (answers.Any(a => string.IsNullOrWhiteSpace(a)))
+                throw new ArgumentException("Варианты ответа не могут быть пустыми.", nameof(answers));
+
+            if (correctIndex < 0 || correctIndex >= AnswersCount)
+                throw new ArgumentOutOfRangeException(nameof(correctIndex),
+                    "Правильный ответ должен быть числом от 1 до 3.");
+
+            Text = text.Trim();
+            _answers = answers.Select(a => a.Trim()).ToArray();
+            CorrectIndex = correctIndex;
+            Time = time > 0 ? time : DefaultTime;
         }
 
-        public StandardQuestion(string question, IReadOnlyList<string> answers, int rightAnswer, int time)
-        {
-            Text = question;
-            Answers = answers;
-            IsCorrect = rightAnswer == 1;
-           
-
-        }
+        public bool IsCorrect(int answerIndex) => answerIndex == CorrectIndex;
     }
+}
+
