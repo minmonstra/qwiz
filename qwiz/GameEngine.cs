@@ -74,7 +74,7 @@ namespace qwiz
                 return;
             }
 
-            if (Answers[0].Bottom >= Layout.CatchLineY)   
+            if (Answers.Length > 0 && Answers[0].Bottom >= Layout.CatchLineY)
                 CheckAnswer();
         }
 
@@ -148,9 +148,12 @@ namespace qwiz
              
             double distance = Layout.CatchLineY - (answersTop + AnswerHeight);
             double speed = distance / Math.Max(1, question.Time);
-            QuestionBlock.FallSpeed = speed;
+            // Вопрос остаётся неподвижным в верхней части экрана
+            QuestionBlock.FallSpeed = 0;
+
+            // Варианты ответов падают быстрее
             foreach (AnswerBlock answer in Answers)
-                answer.FallSpeed = speed;
+                answer.FallSpeed = speed * 2;
 
             AddGameObject(QuestionBlock);
             foreach (AnswerBlock answer in Answers)
