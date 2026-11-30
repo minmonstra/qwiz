@@ -131,8 +131,7 @@ namespace qwiz
         private void ShowResult()
         {
             ResultTitle.Text = engine!.IsVictory ? "Победа!" : "Игра окончена";
-            ResultText.Text = $"Верных ответов: {engine.CorrectCount} из {engine.TotalQuestions}\n" +
-                              $"Яиц собрано: {engine.EggCount}";
+            ResultText.Text = $"Верных ответов: {engine.CorrectCount} из {engine.TotalQuestions}";
             ResultPanel.Visibility = Visibility.Visible;
         }
 

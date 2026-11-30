@@ -134,18 +134,32 @@ namespace qwiz
 
             double answersTop = top + QuestionHeight + Gap;
             Answers = new AnswerBlock[3];
+
+            // Создаём список исходных индексов ответов
+            int[] indexes = { 0, 1, 2 };
+
+            // Перемешиваем ответы случайным образом
+            Random.Shared.Shuffle(indexes);
+
             for (int i = 0; i < 3; i++)
             {
                 Lane lane = (Lane)i;
+
+                // Получаем исходный индекс ответа
+                int answerIndex = indexes[i];
+
                 Answers[i] = new AnswerBlock(
-                    question.Answers[i],
+                    question.Answers[answerIndex],
+                    answerIndex + 1,
                     lane,
-                    question.IsCorrect(i),
-                    new GamePoint(Layout.LaneLeft(lane) + SceneLayout.LaneMargin, answersTop),
+                    question.IsCorrect(answerIndex),
+                    new GamePoint(
+                        Layout.LaneLeft(lane) + SceneLayout.LaneMargin,
+                        answersTop),
                     Layout.LaneWidth(lane) - 2 * SceneLayout.LaneMargin,
                     AnswerHeight);
             }
-             
+
             double distance = Layout.CatchLineY - (answersTop + AnswerHeight);
             double speed = distance / Math.Max(1, question.Time);
             // Вопрос остаётся неподвижным в верхней части экрана
@@ -153,7 +167,7 @@ namespace qwiz
 
             // Варианты ответов падают быстрее
             foreach (AnswerBlock answer in Answers)
-                answer.FallSpeed = speed * 2;
+                answer.FallSpeed = speed * 3;
 
             AddGameObject(QuestionBlock);
             foreach (AnswerBlock answer in Answers)

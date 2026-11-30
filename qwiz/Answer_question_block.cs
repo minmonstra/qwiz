@@ -24,6 +24,8 @@ namespace qwiz
         }
 
         public override void Update(double dt) => MoveBy(0, FallSpeed * dt);
+
+
     }
 
     public class QuestionBlock : Answer_question_block
@@ -33,6 +35,8 @@ namespace qwiz
         {
         }
     }
+
+
 
     public class AnswerBlock : Answer_question_block
     {
@@ -46,6 +50,16 @@ namespace qwiz
                            GamePoint position, double width, double height)
             : base(text, position, width, height)
         {
+            Lane = lane;
+            IsCorrect = isCorrect;
+        }
+        public int Number { get; }
+
+        public AnswerBlock(string text, int number, Lane lane, bool isCorrect,
+                           GamePoint position, double width, double height)
+            : base(text, position, width, height)
+        {
+            Number = number;
             Lane = lane;
             IsCorrect = isCorrect;
         }
