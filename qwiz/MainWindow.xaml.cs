@@ -68,8 +68,6 @@ namespace qwiz
             MenuPanel.Visibility = Visibility.Visible;
         }
 
-        // ---------- игра ----------
-
         private void StartGame()
         {
             engine = new GameEngine(quiz!);
@@ -135,7 +133,7 @@ namespace qwiz
             ResultPanel.Visibility = Visibility.Visible;
         }
 
-        // ---------- отрисовка: каждый кадр перерисовываем все объекты заново ----------
+     
 
         private void Draw()
         {

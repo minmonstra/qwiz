@@ -75,23 +75,29 @@
         }
 
         /// <summary>Ряд яиц по центру под курицей (если их много — немного перекрываются).</summary>
+
         private void LayoutEggs()
         {
             int count = _eggs.Count;
-            if (count == 0)
-                return;
 
-            double step = count == 1
-                ? 0
-                : Math.Min(SceneLayout.EggWidth * 0.95,
-                           (SceneLayout.EggRowMaxWidth - SceneLayout.EggWidth) / (count - 1));
+            // Расстояние между яйцами
+            double step = SceneLayout.EggHeight + SceneLayout.EggGap;
 
-            double rowWidth = SceneLayout.EggWidth + step * (count - 1);
-            double left = CenterX - rowWidth / 2;
-            double top = Bottom + SceneLayout.EggGap;
+            // Курица поднимается вверх при добавлении яиц
+            double chickenTop = _layout.ChickenTop - count * step;
 
+            // Сохраняем положение курицы по горизонтали
+            MoveTo(X, chickenTop);
+
+       
             for (int i = 0; i < count; i++)
-                _eggs[i].PlaceAt(left + step * i, top);
+            {
+                double eggX = CenterX - SceneLayout.EggWidth / 2;
+                double eggY = Bottom + SceneLayout.EggGap + i * step;
+
+                _eggs[i].PlaceAt(eggX, eggY);
+            }
         }
+
     }
 }

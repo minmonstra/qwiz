@@ -14,8 +14,8 @@ namespace qwiz
         public const double ChickenHeight = 150;
         public const double FloorY = 868;            
 
-        public const double EggWidth = 43;
-        public const double EggHeight = 50;
+        public const double EggWidth = 83;
+        public const double EggHeight = 100;
         public const double EggGap = 6;              
         public const double EggRowMaxWidth = 360;    
 
