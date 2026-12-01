@@ -18,8 +18,8 @@
 
             </Grid>
         </Viewbox>
- 
-        <Grid x:Name="MenuPanel">
+
+        <Grid x:Name="MenuPanel" Background="#CFE2F3">
        
             <Border Background="#E6CFE2F3" BorderBrush="#3D85C6" BorderThickness="8"
                     CornerRadius="20" Padding="60,30"
@@ -48,7 +48,7 @@
                     <TextBlock x:Name="ResultText" FontSize="28" Foreground="#1F4E79"
                                TextAlignment="Center" HorizontalAlignment="Center" Margin="0,16,0,20"/>
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                        <Button Content="Играть снова" Click="Again_Click"
+                        <Button Content="Повторная попытка" Click="Again_Click"
                                 FontSize="26" Padding="24,8" Margin="8"
                                 Background="#3D85C6" Foreground="#CFE2F3"/>
                         <Button Content="В меню" Click="ToMenu_Click"
