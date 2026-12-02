@@ -52,9 +52,9 @@ namespace qwiz
             }
         }
 
-        private void Test_Click(object sender, RoutedEventArgs e)
+        private void Close_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("Пока заглушка в дальнейшем запуск главной программы." );
+            this.Close();
         }
     }
 }

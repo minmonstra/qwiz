@@ -191,7 +191,7 @@
             <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10">
                 <Button Content="Добавить вопрос" Style="{StaticResource BlueButton}" Click="Add_Click" Margin="8,0" FontFamily="font/#Epilepsy Sans" FontSize="25"/>
                 <Button Content="Сохранить" Style="{StaticResource BlueButton}" Click="Save_Click" Margin="8,0" FontFamily="font/#Epilepsy Sans" FontSize="25"/>
-                <Button Content="Протестировать" Style="{StaticResource BlueButton}" Click="Test_Click" Margin="8,0" FontFamily="font/#Epilepsy Sans" FontSize="25"/>
+                <Button Content="Назад" Style="{StaticResource BlueButton}" Click="Close_Click" Margin="8,0" FontFamily="font/#Epilepsy Sans" FontSize="25"/>
             </StackPanel>
 
 
