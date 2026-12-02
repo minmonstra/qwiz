@@ -36,16 +36,19 @@ namespace qwiz
             }
             _quiz.Lives = lives;
 
+            QuizStorage.EnsureDirectory();
             SaveFileDialog dialog = new SaveFileDialog
             {
+                Title = "Сохранить викторину в каталог",
                 Filter = "JSON файлы (*.json)|*.json",
-                FileName = "quiz.json"
+                InitialDirectory = QuizStorage.DirectoryPath,
+                FileName = "Новая викторина.json"
             };
 
             if (dialog.ShowDialog() == true)
             {
                 _quiz.SaveToJson(dialog.FileName);
-                MessageBox.Show("Вопросы сохранены!");
+                MessageBox.Show("Викторина сохранена! Она появится в каталоге готовых викторин.");
             }
         }
 

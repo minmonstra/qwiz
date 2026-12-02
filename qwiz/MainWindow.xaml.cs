@@ -4,6 +4,8 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using System.Collections.ObjectModel;
+using System.IO;
 
 namespace qwiz
 {
@@ -22,10 +24,12 @@ namespace qwiz
         private QuizData? quiz;
         private GameEngine? engine;
         private TimeSpan lastFrame;
+        private readonly ObservableCollection<QuizCatalogItem> _catalog = new();
 
         public MainWindow()
         {
             InitializeComponent();
+            QuizCatalogList.ItemsSource = _catalog;
         }
 
         // ---------- меню ----------
@@ -64,12 +68,87 @@ namespace qwiz
             editor.ShowDialog();
         }
 
+        // ---------- каталог готовых викторин ----------
+
+        private void OpenQuizCatalog_Click(object sender, RoutedEventArgs e)
+        {
+            LoadQuizCatalog();
+            MenuPanel.Visibility = Visibility.Collapsed;
+            CatalogPanel.Visibility = Visibility.Visible;
+        }
+
+        private void RefreshCatalog_Click(object sender, RoutedEventArgs e)
+        {
+            LoadQuizCatalog();
+        }
+
+        private void CatalogBack_Click(object sender, RoutedEventArgs e)
+        {
+            CatalogPanel.Visibility = Visibility.Collapsed;
+            MenuPanel.Visibility = Visibility.Visible;
+        }
+
+        private void LoadQuizCatalog()
+        {
+            _catalog.Clear();
+            QuizStorage.EnsureDirectory();
+
+            foreach (string file in Directory.GetFiles(QuizStorage.DirectoryPath, "*.json"))
+            {
+                try
+                {
+                    QuizData data = QuizData.LoadFromJson(file);
+                    _catalog.Add(new QuizCatalogItem
+                    {
+                        Title = Path.GetFileNameWithoutExtension(file),
+                        Details = $"{data.Questions.Count} вопросов · {data.Lives} жизней",
+                        FilePath = file
+                    });
+                }
+                catch
+                {
+                    // Повреждённые или несовместимые файлы не показываем в каталоге.
+                }
+            }
+
+            if (_catalog.Count == 0)
+            {
+                MessageBox.Show(
+                    "Пока нет сохранённых викторин. Создайте викторину в режиме для учителей и сохраните её в папку каталога.",
+                    "Каталог викторин", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+        }
+
+        private void PlaySelectedQuiz_Click(object sender, RoutedEventArgs e)
+        {
+            if (QuizCatalogList.SelectedItem is not QuizCatalogItem selected)
+            {
+                MessageBox.Show("Сначала выберите викторину.", "Каталог викторин",
+                    MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+            try
+            {
+                quiz = QuizData.LoadFromJson(selected.FilePath);
+                CatalogPanel.Visibility = Visibility.Collapsed;
+                StartGame();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Не удалось загрузить викторину.\n" + ex.Message,
+                    "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
+                LoadQuizCatalog();
+            }
+        }
+
         private void Again_Click(object sender, RoutedEventArgs e) => StartGame();
 
         private void ToMenu_Click(object sender, RoutedEventArgs e)
         {
             ResultPanel.Visibility = Visibility.Collapsed;
             GameView.Visibility = Visibility.Collapsed;
+            CatalogPanel.Visibility = Visibility.Collapsed;
             MenuPanel.Visibility = Visibility.Visible;
         }
 
