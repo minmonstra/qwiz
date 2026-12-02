@@ -1,4 +1,4 @@
-﻿using Microsoft.Win32;
+using Microsoft.Win32;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -56,7 +56,12 @@ namespace qwiz
 
         private void Teacher_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("Редактор будет подключён позже.", "Режим для учителей");
+            var editor = new QuizEditorWindow
+            {
+                Owner = this
+            };
+
+            editor.ShowDialog();
         }
 
         private void Again_Click(object sender, RoutedEventArgs e) => StartGame();

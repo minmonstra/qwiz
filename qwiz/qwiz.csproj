@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
@@ -31,6 +31,13 @@
     <Resource Include="Assets\egg.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="font\\EpilepsySans.ttf" />
+    <None Remove="font\\zad.png" />
+    <Resource Include="font\\EpilepsySans.ttf" />
+    <Resource Include="font\\zad.png" />
   </ItemGroup>
 
 </Project>

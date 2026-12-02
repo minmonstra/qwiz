@@ -1,6 +1,6 @@
 ﻿using System.Text.Json.Serialization;
 
-namespace redactor_qwiz
+namespace qwiz
 {
     public class questions_qwiz
     {
